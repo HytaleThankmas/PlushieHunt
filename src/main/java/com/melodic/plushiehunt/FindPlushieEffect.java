@@ -10,7 +10,8 @@ import com.hypixel.hytale.protocol.packets.world.ServerSetBlock;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
-import dev.hardaway.wardrobe.impl.player.PlayerWardrobeComponent;
+import com.melodicalbuild.clothier.api.player.PlayerClothier;
+import com.melodicalbuild.clothier.impl.player.PlayerClothierComponent;
 import dev.rm20.thankmasvault.economy.EconomyAPI;
 import org.joml.Vector3d;
 
@@ -78,7 +79,7 @@ public class FindPlushieEffect extends TriggerEffect {
 
             if(percent >= PlushieHuntPlugin.get().config().getPercentNeeded())
             {
-                PlayerWardrobeComponent wardrobe = store.ensureAndGetComponent(ref, PlayerWardrobeComponent.getComponentType());
+                PlayerClothier wardrobe = store.ensureAndGetComponent(ref, PlayerClothierComponent.getComponentType());
                 if(wardrobe.unlockCosmetic(PlushieHuntPlugin.get().config().getReward()))
                 {
                     player.sendMessage(Message.raw("You unlocked a cosmetic, Open /wardrobe to equip it."));

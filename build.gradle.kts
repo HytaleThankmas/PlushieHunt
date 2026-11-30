@@ -29,8 +29,12 @@ java {
         languageVersion = JavaLanguageVersion.of(25)
     }
 }
+repositories {
+    mavenCentral()
+    maven { url = uri("https://gitlab.melodicalbuild.com/api/v4/projects/62/packages/maven") }
+}
 
 dependencies {
     compileOnly(project(":plugins:thankmas-vault"))
-    compileOnly(files("../../libs/Wardrobe-0.3.5+0.7.2.jar"))
+    compileOnly("com.melodicalbuild:clothier:1.0.0")
 }
