@@ -52,6 +52,7 @@ public class PlushieHuntPlugin extends JavaPlugin {
     @Override
     protected void start() {
         if (!Files.exists(getDataDirectory().resolve("config.json"))) config.save().join();
+        PlushieQuestBridge.registerQuest(totalPlushies());
     }
 
     public void onPlayerReady(PlayerReadyEvent event) {

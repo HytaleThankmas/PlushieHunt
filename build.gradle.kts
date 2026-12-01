@@ -36,5 +36,6 @@ repositories {
 
 dependencies {
     compileOnly(project(":plugins:thankmas-vault"))
+    compileOnly(project(":plugins:thankmas-quests"))
     compileOnly("com.melodicalbuild:clothier:1.0.0")
 }

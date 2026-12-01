@@ -59,6 +59,8 @@ public class FindPlushieEffect extends TriggerEffect {
         var progress = store.ensureAndGetComponent(ref, PlushiesFound.getComponentType());
         boolean isNew = progress.add(id);
 
+        PlushieQuestBridge.onPlushieInteracted(player, progress.count(), PlushieHuntPlugin.get().totalPlushies());
+
         String text = isNew ? foundMessage : alreadyFoundMessage;
         if (text == null || text.isEmpty()) return;
         player.sendMessage(Message.raw(format(text, id, progress.count(), PlushieHuntPlugin.get().totalPlushies(),PlushieHuntPlugin.get().config().getCoinReward())));
