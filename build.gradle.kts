@@ -30,7 +30,14 @@ java {
     }
 }
 
+repositories {
+    mavenCentral()
+    maven { url = uri("https://jitpack.io") }
+    maven { url = uri("https://gitlab.melodicalbuild.com/api/v4/projects/62/packages/maven") }
+}
+
 dependencies {
     compileOnly(project(":plugins:thankmas-vault"))
-    compileOnly(files("../../libs/Wardrobe-0.3.5+0.8.0-pre.7.jar"))
+    compileOnly(project(":plugins:thankmas-quests"))
+    compileOnly("com.melodicalbuild:clothier:1.1.0")
 }
