@@ -64,7 +64,8 @@ public class FindPlushieEffect extends TriggerEffect {
 
         String text = isNew ? foundMessage : alreadyFoundMessage;
         if (text == null || text.isEmpty()) return;
-        player.sendMessage(Message.raw(format(text, id, progress.count(), PlushieHuntPlugin.get().totalPlushies(),PlushieHuntPlugin.get().config().getCoinReward())));
+        String formatted = format(text, id, progress.count(), PlushieHuntPlugin.get().totalPlushies(), PlushieHuntPlugin.get().config().getCoinReward());
+        player.sendMessage(Message.raw(formatted).color(isNew ? "#FFE08A" : "#AAAAAA"));
         hideBlockForPlayer(player, context.getBlockPosition());
         if (context.getBlockPosition() != null) {
             var world = store.getExternalData().getWorld();
@@ -85,7 +86,7 @@ public class FindPlushieEffect extends TriggerEffect {
                 PlayerClothier wardrobe = store.ensureAndGetComponent(ref, PlayerClothierComponent.getComponentType());
                 if(wardrobe.unlockCosmetic(PlushieHuntPlugin.get().config().getReward()))
                 {
-                    player.sendMessage(Message.raw("You unlocked a cosmetic, Open /wardrobe to equip it."));
+                    player.sendMessage(Message.raw("You unlocked a cosmetic, Open /wardrobe to equip it.").color("#7FD08F"));
                 }
             }
         }
